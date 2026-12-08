@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Luyện Hán ngữ 1</title>
+<meta name="claude:search" content="Web luyện tập tiếng Trung sơ cấp theo 15 bài đầu giáo trình Hán ngữ 1. Người học ôn từ vựng, nghe phát âm, đoán thanh điệu, tập viết chữ Hán theo nét, luyện nói có chấm điểm nhận dạng giọng, sắp xếp câu. Giao diện thẻ đơn giản, chữ Hán lớn, có chế độ tối.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf7f2;--c:#fff;--t:#222;--m:#777;--a:#c0392b;--ok:#2e8b57;--b:#e5ddd2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1a18;--c:#262421;--t:#eee;--m:#999;--b:#3a362f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1a18;--c:#262421;--t:#eee;--m:#999;--b:#3a362f;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,sans-serif}
+.w{max-width:720px;margin:auto;padding:12px}h1{font-size:20px;margin:6px 0}
+select,button{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--b);background:var(--c);color:var(--t);cursor:pointer}
+button.p{background:var(--a);color:#fff;border:0}.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
+.tabs button.on{background:var(--a);color:#fff}.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:16px;margin:10px 0}
+.hz{font:64px "Noto Serif SC","Songti SC",serif;text-align:center}.py{text-align:center;color:var(--a);font-size:20px}
+.m{color:var(--m);font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.ok{background:var(--ok)!important;color:#fff}.no{background:#a33!important;color:#fff}
+canvas{touch-action:none;display:block;margin:auto;border:1px dashed var(--b);border-radius:10px;background:var(--c)}
+.g li{margin:4px 0}.chip{display:inline-block;padding:6px 10px;margin:3px;border-radius:8px;border:1px solid var(--b);cursor:pointer;font-size:20px}
+</style></head><body><div class="w">
+<h1>汉语 · Luyện Hán ngữ 1</h1>
+<select id="ls"></select>
+<div class="tabs" id="tb"></div><div id="v"></div></div>
+<script>
+const D=[
+["Bài 1 · 你好","你好|nǐ hǎo|xin chào;一|yī|một;五|wǔ|năm (số);八|bā|tám;大|dà|to;不|bù|không;口|kǒu|miệng;白|bái|trắng;女|nǚ|nữ;马|mǎ|ngựa","Thanh 3 + thanh 3 → thanh 2 + thanh 3: 你好 đọc ní hǎo.|Thanh nhẹ không dấu: 吗 ma, 呢 ne.","你好！|你好吗？"],
+["Bài 2 · 汉语不太难","忙|máng|bận;很|hěn|rất;汉语|Hànyǔ|tiếng Hán;难|nán|khó;太|tài|quá;爸爸|bàba|bố;妈妈|māma|mẹ;他|tā|anh ấy;她|tā|cô ấy;哥哥|gēge|anh trai","Câu vị ngữ tính từ: Chủ ngữ + 很 + tính từ (他很忙).|不太 + tính từ: không … lắm (不太难).|Câu hỏi 吗: 你忙吗？","汉语不太难。|你爸爸妈妈忙吗？"],
+["Bài 3 · 明天见","学|xué|học;英语|Yīngyǔ|tiếng Anh;去|qù|đi;邮局|yóujú|bưu điện;寄|jì|gửi;信|xìn|thư;银行|yínháng|ngân hàng;取|qǔ|rút;钱|qián|tiền;明天|míngtiān|ngày mai","Câu liên động: 去 + nơi + việc (去银行取钱).|… 见: hẹn gặp (明天见).","我去邮局寄信。|明天见！"],
+["Bài 4 · 你去哪儿","今天|jīntiān|hôm nay;星期|xīngqī|tuần, thứ;哪儿|nǎr|đâu;那儿|nàr|chỗ kia;回|huí|về;学校|xuéxiào|trường;再见|zàijiàn|tạm biệt;对不起|duìbuqǐ|xin lỗi;没关系|méi guānxi|không sao","Thứ: 星期一…星期六, 星期天.|Đại từ nghi vấn 哪儿 đặt đúng chỗ của từ được hỏi.","你去哪儿？|今天星期几？"],
+["Bài 5 · 这是王老师","这|zhè|đây;是|shì|là;老师|lǎoshī|thầy cô;您|nín|ông/bà (kính);请|qǐng|mời;进|jìn|vào;坐|zuò|ngồi;喝|hē|uống;茶|chá|trà;工作|gōngzuò|làm việc","Câu chữ 是: A 是 B; phủ định A 不是 B.|不 trước thanh 4 đọc bú: 不是 bú shì.","这是王老师。|请进，请坐，请喝茶。"],
+["Bài 6 · 我学习汉语","我|wǒ|tôi;学习|xuéxí|học tập;请问|qǐngwèn|xin hỏi;姓|xìng|họ;贵姓|guìxìng|quý danh;叫|jiào|tên là;名字|míngzi|tên;哪|nǎ|nào;国|guó|nước;人|rén|người;什么|shénme|gì","Hỏi họ: 您贵姓？— 我姓…|Hỏi quốc tịch: 你是哪国人？","您贵姓？|你叫什么名字？|我是越南人。"],
+["Bài 7 · 你吃什么","吃|chī|ăn;食堂|shítáng|nhà ăn;馒头|mántou|bánh bao chay;米饭|mǐfàn|cơm;要|yào|muốn;个|gè|cái;碗|wǎn|bát;鸡蛋|jīdàn|trứng gà;汤|tāng|canh;饺子|jiǎozi|sủi cảo","Số + lượng từ + danh từ: 一个馒头, 一碗汤.|一 biến điệu: yí (trước thanh 4), yì (trước thanh 1-3).","你吃什么？|我要一碗米饭。"],
+["Bài 8 · 苹果一斤多少钱","苹果|píngguǒ|táo;斤|jīn|cân (0,5kg);多少|duōshao|bao nhiêu;买|mǎi|mua;块|kuài|đồng;还|hái|còn;别的|biéde|cái khác;一共|yígòng|tổng cộng;两|liǎng|hai;贵|guì|đắt","Tiền: 块(元)-毛(角)-分.|二 dùng đếm số; 两 + lượng từ (两斤).","苹果一斤多少钱？|一共多少钱？"],
+["Bài 9 · 我换人民币","换|huàn|đổi;人民币|rénmínbì|nhân dân tệ;美元|měiyuán|đô la Mỹ;等|děng|đợi;数|shǔ|đếm;下午|xiàwǔ|buổi chiều;图书馆|túshūguǎn|thư viện;没|méi|không có;时间|shíjiān|thời gian","Động từ lặp: 数数, 等等 (làm thử, một chút).|没有 phủ định của 有.","我换人民币。|下午我没有时间。"],
+["Bài 10 · 他住哪儿","住|zhù|ở;楼|lóu|tòa nhà;号|hào|số;房间|fángjiān|phòng;电话|diànhuà|điện thoại;号码|hàomǎ|số;知道|zhīdào|biết;家|jiā|nhà;一起|yìqǐ|cùng nhau;常|cháng|thường","Đọc số phòng/điện thoại từng chữ số; 1 đọc yāo.|Trạng ngữ đứng trước động từ: 我们常一起玩儿.","你住哪儿？|你的电话号码是多少？"],
+["Bài 11 · 我们都是留学生","留学生|liúxuéshēng|lưu học sinh;都|dōu|đều;也|yě|cũng;朋友|péngyou|bạn;认识|rènshi|quen biết;介绍|jièshào|giới thiệu;高兴|gāoxìng|vui;大夫|dàifu|bác sĩ;职员|zhíyuán|nhân viên","也 và 都 đứng trước động từ; cùng dùng: 也都.|认识你很高兴: rất vui được quen bạn.","我们都是留学生。|认识你很高兴。"],
+["Bài 12 · 你在哪儿学习","在|zài|ở, tại;系|xì|khoa;年级|niánjí|năm học;书|shū|sách;课本|kèběn|giáo trình;词典|cídiǎn|từ điển;宿舍|sùshè|ký túc xá;本|běn|quyển;同学|tóngxué|bạn học","在 + nơi + động từ: 我在大学学习.|Định ngữ + 的: 我的书; quan hệ thân thuộc bỏ 的: 我妈妈.","你在哪儿学习？|这是我的词典。"],
+["Bài 13 · 这是不是中药","中药|zhōngyào|thuốc bắc;东西|dōngxi|đồ vật;杂志|zázhì|tạp chí;中文|Zhōngwén|tiếng Trung;报|bào|báo;看|kàn|xem;听|tīng|nghe;音乐|yīnyuè|âm nhạc","Câu hỏi chính phản: 是不是, 有没有, 忙不忙.|Đã dùng chính phản thì không thêm 吗.","这是不是中药？|你看不看中文杂志？"],
+["Bài 14 · 车是新的还是旧的","车|chē|xe;新|xīn|mới;旧|jiù|cũ;还是|háishi|hay là;颜色|yánsè|màu;黑|hēi|đen;红|hóng|đỏ;自行车|zìxíngchē|xe đạp;汽车|qìchē|ô tô","Câu hỏi lựa chọn: A 还是 B？|Cụm 的 thay danh từ: 新的 (cái mới).","你的车是新的还是旧的？|我的自行车是黑的。"],
+["Bài 15 · 你们公司有多少职员","公司|gōngsī|công ty;有|yǒu|có;经理|jīnglǐ|giám đốc;孩子|háizi|con;和|hé|và;口|kǒu|nhân khẩu;外贸|wàimào|ngoại thương;医生|yīshēng|bác sĩ","Câu chữ 有: 我有…; phủ định 没有.|几 hỏi số nhỏ (<10), 多少 hỏi số bất kỳ.|Đếm người trong nhà: 几口人.","你家有几口人？|你们公司有多少职员？"]];
+// Từ ghép mở rộng từ chữ đã học
+const X="大学|dàxué|đại học;学生|xuésheng|học sinh;中国人|Zhōngguó rén|người TQ;明年|míngnián|năm sau;今年|jīnnián|năm nay;好吃|hǎochī|ngon;好看|hǎokàn|đẹp;朋友们|péngyoumen|các bạn;回家|huí jiā|về nhà;看书|kàn shū|đọc sách;书包|shūbāo|cặp sách;银行卡|yínhángkǎ|thẻ ngân hàng;老师们|lǎoshīmen|các thầy cô;口语|kǒuyǔ|khẩu ngữ;白天|báitiān|ban ngày;不忙|bù máng|không bận";
+const P=s=>s.split(";").map(r=>{const[h,p,m]=r.split("|");return{h,p,m}});
+let L=0,T=0,S=+(()=>{try{return localStorage.lv||0}catch(e){return 0}})();
+const $=q=>document.querySelector(q),sh=a=>a.slice().sort(()=>Math.random()-.5);
+function say(t,r){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=r||.8;const v=speechSynthesis.getVoices().find(v=>/zh[-_]CN/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
+function tone(p){const k={1:"āēīōūǖ",2:"áéíóúǘ",3:"ǎěǐǒǔǚ",4:"àèìòùǜ"};for(const c of p)for(const t in k)if(k[t].includes(c))return+t;return 5}
+const tabs=["Ôn bài","Thẻ từ","Thanh điệu","Nghĩa","Tập viết","Luyện nói","Ghép câu","Nét & đếm nét"];
+const NB="横|héng|nét ngang|一 十;竖|shù|nét sổ|十 中;撇|piě|nét phẩy|人 八;点|diǎn|nét chấm|文 六;捺|nà|nét mác|人 大;提|tí|nét hất|汉 习;横折|héngzhé|ngang rồi gập xuống|口 中;横钩|hénggōu|ngang có móc|你 字;横撇|héngpiě|ngang rồi phẩy|又 水;横折钩|héngzhégōu|ngang gập có móc|习 也;竖折|shùzhé|sổ rồi gập sang phải|山 出;竖钩|shùgōu|sổ có móc|小 你;竖提|shùtí|sổ rồi hất lên|长 饭;竖弯|shùwān|sổ cong sang phải|四 叫;竖弯钩|shùwāngōu|sổ cong có móc lên|七 儿;竖折撇|shùzhépiě|sổ, gập ngang, rồi phẩy|专;竖折折钩|shùzhézhégōu|sổ, gập, gập, móc|吗 与;撇折|piězhé|phẩy rồi gập ngang|丰 去;撇点|piědiǎn|phẩy rồi chấm dài|女;斜钩|xiégōu|nét nghiêng có móc|我 钱;弯钩|wāngōu|nét cong có móc|家 狗;卧钩|wògōu|móc nằm|心 必".split(";").map(r=>r.split("|"));
+const SC="人2生5汉5中4叫5你7我7语9学8文4是9国8也3留10习3不4吗6家10在6好6".match(/\D\d+/g).map(s=>[s[0],s.slice(1)]);
+function stroke(){if(Math.random()<.5){const a=sh(NB)[0],o=sh([a,...sh(NB.filter(x=>x!=a)).slice(0,3)]);ask(stroke,o.map(x=>x[0]+" "+x[1]),a[0]+" "+a[1],`<p class=m>Nét nào được mô tả và có trong các chữ dưới đây?</p><p style="text-align:center"><b>${a[2]}</b></p><div class=hz style="font-size:48px">${a[3]}</div>`)}else{const c=sh(SC)[0],n=+c[1],o=sh([n,n+1,n-1,n+2].map(String));ask(stroke,o,c[1],`<p class=m>Chữ này có mấy nét?</p><div class=hz>${c[0]}</div><div class=row><button onclick="say('${c[0]}')">🔊</button></div>`)}}
+$("#ls").innerHTML=D.map((d,i)=>`<option value=${i}>${d[0]}</option>`).join("")+`<option value=99>★ Từ ghép mở rộng</option>`;
+$("#ls").onchange=e=>{L=+e.target.value;go()};
+$("#tb").innerHTML=tabs.map((t,i)=>`<button data-i=${i}>${t}</button>`).join("");
+$("#tb").onclick=e=>{if(e.target.dataset.i){T=+e.target.dataset.i;go()}};
+const W=()=>P(L==99?X:D[L][1]),pool=()=>[].concat(...D.map(d=>P(d[1])),P(X));
+function go(){[...$("#tb").children].forEach((b,i)=>b.classList.toggle("on",i==T));[review,cards,tq,mq,writeTab,speak,order,stroke][T]()}
+function review(){const d=D[L==99?0:L];if(L==99){$("#v").innerHTML=`<div class=card><p class=m>Từ ghép từ những chữ đã học trong 15 bài (sách không liệt kê hết):</p>${W().map(w=>`<span class=chip onclick="say('${w.h}')">${w.h} <small class=m>${w.p} · ${w.m}</small></span>`).join("")}</div>`;return}
+$("#v").innerHTML=`<div class=card><b>Trọng tâm</b><ul class=g>${d[2].split("|").map(x=>`<li>${x}</li>`).join("")}</ul></div><div class=card><b>Câu mẫu</b>${d[3].split("|").map(s=>`<p class=chip onclick="say('${s}')">🔊 ${s}</p>`).join("")}</div><div class=card><b>Từ vựng</b><br>${W().map(w=>`<span class=chip onclick="say('${w.h}')">${w.h} <small class=m>${w.p} · ${w.m}</small></span>`).join("")}</div>`}
+let i=0;function cards(){const w=W(),c=w[i%w.length];$("#v").innerHTML=`<div class=card><div class=hz>${c.h}</div><div id=bk style="visibility:hidden"><div class=py>${c.p}</div><p style="text-align:center">${c.m}</p></div><div class=row><button onclick="say('${c.h}')">🔊 Nghe</button><button onclick="bk.style.visibility='visible'">Lật</button><button class=p onclick="i++;cards()">Tiếp →</button></div><p class=m style="text-align:center">${i%w.length+1}/${w.length}</p></div>`}
+function ask(q,opts,ans,html){$("#v").innerHTML=`<div class=card>${html}<div class=row>${opts.map(o=>`<button class=o>${o}</button>`).join("")}</div><p id=sc class=m style="text-align:center">Điểm: ${S}</p></div>`;
+document.querySelectorAll(".o").forEach(b=>b.onclick=()=>{const r=b.textContent==ans;b.classList.add(r?"ok":"no");if(r){S++;try{localStorage.lv=S}catch(e){}}else document.querySelectorAll(".o").forEach(x=>x.textContent==ans&&x.classList.add("ok"));setTimeout(q,r?700:1600)})}
+function tq(){const w=sh(W())[0],s=w.p.split(" ")[0],sy=[...w.h][0];const n=tone(w.p.replace(/\s.*/,"")),py=w.p.split(/(?=[bpmfdtnlgkhjqxzcsryw])/)[0];
+ask(tq,["Thanh 1 ˉ","Thanh 2 ˊ","Thanh 3 ˇ","Thanh 4 ˋ","Thanh nhẹ"],["Thanh 1 ˉ","Thanh 2 ˊ","Thanh 3 ˇ","Thanh 4 ˋ","Thanh nhẹ"][n-1],`<p class=m>Nghe chữ đầu tiên của từ, chọn thanh điệu:</p><div class=hz>${sy}</div><div class=row><button onclick="say('${sy}',.6)">🔊 Nghe lại</button></div>`);say(sy,.6)}
+function mq(){const w=W(),c=sh(w)[0],o=sh([c.m,...sh(pool().filter(x=>x.m!=c.m)).slice(0,3).map(x=>x.m)]);ask(mq,o,c.m,`<p class=m>Chọn nghĩa đúng:</p><div class=hz>${c.h}</div><div class=py>${c.p}</div>`)}
+let wi=0;function writeTab(){const w=W(),chs=[...new Set(w.map(x=>x.h).join(""))],ch=chs[((wi%chs.length)+chs.length)%chs.length];
+$("#v").innerHTML=`<div class=card><p class=m>Tô theo chữ mờ. Quy tắc nét: ngang trước sổ sau · phẩy trước mác sau · trên trước dưới sau · trái trước phải sau · ngoài trước trong sau · vào nhà rồi đóng cửa · giữa trước hai bên sau.</p><canvas id=cv width=280 height=280></canvas><div class=row><button onclick="wi--;writeTab()">←</button><button onclick="say('${ch}')">🔊 ${ch}</button><button onclick="writeTab()">Xóa</button><button id=hd>Ẩn mẫu</button><button class=p onclick="wi++;writeTab()">→</button></div></div>`;
+const c=$("#cv"),x=c.getContext("2d");let show=1;const bg=()=>{x.clearRect(0,0,280,280);x.strokeStyle="#c0392b55";x.setLineDash([6,6]);x.beginPath();x.moveTo(140,0);x.lineTo(140,280);x.moveTo(0,140);x.lineTo(280,140);x.stroke();x.setLineDash([]);if(show){x.fillStyle="#88888840";x.font="220px serif";x.textAlign="center";x.textBaseline="middle";x.fillText(ch,140,150)}};bg();
+$("#hd").onclick=()=>{show=!show;bg()};let d=0;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*280/r.width,(e.clientY-r.top)*280/r.height]};
+c.onpointerdown=e=>{d=1;x.beginPath();x.moveTo(...pt(e));x.lineWidth=12;x.lineCap="round";x.strokeStyle=getComputedStyle(document.body).color};c.onpointermove=e=>{if(d){x.lineTo(...pt(e));x.stroke()}};c.onpointerup=()=>d=0}
+function speak(){const w=W(),s=L==99?sh(w)[0].h:sh(D[L][3].split("|").concat(w.map(x=>x.h)))[0];const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+$("#v").innerHTML=`<div class=card><p class=m>Nghe mẫu, rồi bấm 🎤 và đọc to:</p><div class=hz style="font-size:44px">${s}</div><div class=row><button onclick="say('${s}')">🔊 Mẫu</button><button class=p id=mic>🎤 Nói</button><button onclick="speak()">Câu khác</button></div><p id=rs style="text-align:center"></p></div>`;
+if(!R){$("#rs").textContent="Trình duyệt này chưa hỗ trợ nhận dạng giọng (dùng Chrome hoặc Safari mới).";return}
+$("#mic").onclick=()=>{const r=new R();r.lang="zh-CN";r.onresult=e=>{const t=e.results[0][0].transcript,cl=z=>z.replace(/[，。！？\s,.!?]/g,""),a=[...cl(s)],b=cl(t),h=a.filter(c=>b.includes(c)).length,p=Math.round(h/a.length*100);$("#rs").innerHTML=`Máy nghe được: <b>${t}</b><br>Khớp ${p}% ${p>=80?"✅":"— thử lại, chú ý thanh điệu"}`};r.onerror=e=>$("#rs").textContent="Lỗi micro: "+e.error;r.start();$("#rs").textContent="Đang nghe…"}}
+function order(){const ss=L==99?D.flatMap(d=>d[3].split("|")):D[L][3].split("|"),s=sh(ss)[0],tok=[...s.replace(/[，。！？]/g,"")];let got=[];
+const r=()=>{$("#v").innerHTML=`<div class=card><p class=m>Bấm chữ theo đúng thứ tự để tạo câu:</p><div class=hz style="font-size:36px;min-height:56px">${got.join("")}</div><div class=row id=ck></div><div class=row><button onclick="say('${s}')">🔊 Gợi ý</button><button onclick="order()">Câu khác</button></div></div>`;
+sh(tok.map((c,k)=>[c,k])).forEach(([c,k])=>{if(got._u?.includes(k))return;const b=document.createElement("span");b.className="chip";b.textContent=c;b.onclick=()=>{got.push(c);(got._u=got._u||[]).push(k);if(got.length==tok.length){const ok=got.join("")==tok.join("");r();$("#ck").innerHTML=ok?"✅ Đúng! "+s:"❌ Đáp án: "+s;if(ok){S++;say(s)}}else r()};$("#ck").appendChild(b)})};r()}
+speechSynthesis.getVoices();go();
+</script></body></html>
